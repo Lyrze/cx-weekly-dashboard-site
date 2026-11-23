@@ -302,6 +302,76 @@ footer { margin-top: 22px; font-size: 12.5px; color: var(--ink-3); }
   .jump { gap: 2px 12px; font-size: 12.5px; }
 }
 @media (max-width: 640px) { .cmp, .tiles.n3 { grid-template-columns: minmax(0, 1fr); } .tiles.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── 2026-11-19 디자인 정리: 한 가지 체계(반경·컨트롤 높이·간격), 반응(hover·press), 모바일 탭 ── */
+:root { --r-card: 12px; --r-ctl: 8px; --ctl-h: 38px; --ease: cubic-bezier(.2,.7,.2,1); --sec-gap: 44px; }
+body { word-break: keep-all; overflow-wrap: break-word; }
+.tile-value, .stat-value, .cmp-val, .card-now b, .tip .t-val { font-variant-numeric: tabular-nums; }
+
+/* 반경 통일 */
+.tile, .card, .stat, .table-card, .basis-body { border-radius: var(--r-card); }
+.notice, .scope-note, .tip { border-radius: var(--r-ctl); }
+
+/* 헤더: 한 번만 들어오는 등장 */
+header { padding-bottom: 4px; }
+h1 { font-size: 30px; letter-spacing: -0.025em; }
+.period { font-variant-numeric: tabular-nums; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+header > div:first-child { animation: rise .5s var(--ease) both; }
+header .controls { animation: rise .5s var(--ease) .08s both; }
+
+/* 컨트롤: 같은 높이, 단계 반응, 누르면 눌림 */
+select, .btn, #mode-seg { height: var(--ctl-h); }
+select, .btn { display: inline-flex; align-items: center; border-radius: var(--r-ctl); }
+#mode-seg { border-radius: var(--r-ctl); }
+#mode-seg button { height: 100%; padding: 0 16px; }
+select, .btn, .tab, .seg button { transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .12s var(--ease); }
+.btn:hover, select:hover { background-color: color-mix(in srgb, var(--ink-1) 4%, var(--surface)); }
+.seg button:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--ink-1) 5%, var(--surface)); color: var(--ink-1); }
+.btn:active, .tab:active, .seg button:active { transform: translateY(1px) scale(.98); }
+.seg button:focus-visible { outline: 2px solid var(--series); outline-offset: -2px; }
+.tab { min-height: 36px; }
+.tab:hover:not([aria-selected="true"]) { background: color-mix(in srgb, var(--ink-1) 5%, var(--surface)); }
+
+
+/* 바로가기·브랜드 이름 링크: 밑줄이 그려지는 hover */
+.jump a, .cmp-name { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .2s var(--ease), color .15s var(--ease); }
+.jump a:hover, .cmp-name:hover { background-size: 100% 1.5px; text-decoration: none; }
+.jump a:focus-visible, .cmp-name:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; border-radius: 4px; }
+
+/* 목표 미달 타일은 위쪽 빨간 선으로 바로 보이게 */
+.tile { position: relative; overflow: hidden; }
+.tile:has(.badge.bad)::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--bad); }
+
+/* 차트 카드: 마우스를 올리면 테두리만 살짝 진해짐 (툴팁이 있는 카드라는 신호) */
+.card { transition: border-color .15s var(--ease); }
+.card:hover { border-color: color-mix(in srgb, var(--ink-1) 18%, transparent); }
+tbody td { transition: background-color .12s var(--ease); }
+
+/* 요약 줄의 목표 달성 수: 상태 배지 */
+.summary .goal { padding: 4px 12px; border-radius: 999px; font-size: 14px; }
+.summary .goal.all { color: var(--good-ink); background: var(--good-bg); }
+.summary .goal.miss { color: var(--bad-ink); background: var(--bad-bg); }
+
+/* 섹션 간격 통일 */
+.tiles { margin-bottom: 20px; }
+.grid, .cmp, .sec { margin-bottom: var(--sec-gap); }
+h2 { font-size: 20px; }
+.sub { max-width: 80ch; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 24px; }
+  /* 브랜드 탭·바로가기는 줄바꿈 대신 가로로 밀기: 고정 바가 화면을 덜 차지 */
+  .stick .tabs, .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -16px; margin-right: -16px; padding: 0 16px; }
+  .stick .tabs::-webkit-scrollbar, .jump::-webkit-scrollbar { display: none; }
+  .tab { flex: none; min-height: 44px; }
+  .jump a { flex: none; padding: 10px 0; }
+  select, .btn, #mode-seg { height: 44px; }
+  :root { --sec-gap: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -592,7 +662,7 @@ footer { margin-top: 22px; font-size: 12.5px; color: var(--ink-3); }
     const ks = kpisFor(view), xs = ks.map(k => [k, get(w, k.id)]).filter(([k, x]) => x.v != null && !smallN(k, x));
     const ok = xs.filter(([k, x]) => pass(k, x.v)).length;
     const vo = volume(w), vp = p ? volume(p) : null;
-    $('#summary').innerHTML = `<span class="count">목표 달성 ${ok} / ${xs.length}</span>`
+    $('#summary').innerHTML = `<span class="count goal ${ok === xs.length ? 'all' : 'miss'}">목표 달성 ${ok} / ${xs.length}</span>`
       + `<span>I/B 상담 <b class="count">${vo.ib.toLocaleString()}건</b>${vp ? ` (${vo.ib >= vp.ib ? '+' : '−'}${Math.abs(vo.ib - vp.ib).toLocaleString()})` : ''}</span>`
       + (vo.alf != null ? `<span>ALF 응대${view === ALL ? '(슬룸)' : ''} <b class="count">${vo.alf.toLocaleString()}건</b></span>` : '');
     const note = $('#scope-note');
