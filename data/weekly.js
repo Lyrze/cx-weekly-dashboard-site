@@ -1,6 +1,6 @@
 // 주간 실적 데이터 (금 17:00 ~ 금 17:00). scripts/collect_weekly.py 가 만든다. 직접 고치지 않는다.
 window.WEEKLY = {
- "generated_at": "2026-11-23T09:03:30+09:00",
+ "generated_at": "2026-11-26T17:58:52+09:00",
  "basis": "CX_주간실적_집계기준.md v2.3",
  "main_brand": "슬룸",
  "brands": [
@@ -4798,6 +4798,50 @@ window.WEEKLY = {
      "low_csat_untagged": 0,
      "low_csat_tags": {}
     }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": null,
+     "ib": 0,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {},
+     "tag_base": 0,
+     "days": [
+      {
+       "date": "2026-09-28",
+       "email": 9,
+       "shop": 45
+      },
+      {
+       "date": "2026-09-29",
+       "email": 5,
+       "shop": 31
+      },
+      {
+       "date": "2026-09-30",
+       "email": 1,
+       "shop": 32
+      },
+      {
+       "date": "2026-10-01",
+       "email": 1,
+       "shop": 31
+      },
+      {
+       "date": "2026-10-02",
+       "email": 2,
+       "shop": 30
+      }
+     ],
+     "email": 18,
+     "shop": 169,
+     "blank": 0
+    }
    }
   },
   {
@@ -9556,6 +9600,50 @@ window.WEEKLY = {
      "low_csat_n": 0,
      "low_csat_untagged": 0,
      "low_csat_tags": {}
+    }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": null,
+     "ib": 0,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {},
+     "tag_base": 0,
+     "days": [
+      {
+       "date": "2026-10-05",
+       "email": null,
+       "shop": null
+      },
+      {
+       "date": "2026-10-06",
+       "email": 10,
+       "shop": 90
+      },
+      {
+       "date": "2026-10-07",
+       "email": 7,
+       "shop": 38
+      },
+      {
+       "date": "2026-10-08",
+       "email": 4,
+       "shop": 44
+      },
+      {
+       "date": "2026-10-09",
+       "email": null,
+       "shop": null
+      }
+     ],
+     "email": 21,
+     "shop": 172,
+     "blank": 2
     }
    }
   },
@@ -14332,6 +14420,50 @@ window.WEEKLY = {
      "low_csat_untagged": 0,
      "low_csat_tags": {}
     }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": null,
+     "ib": 0,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {},
+     "tag_base": 0,
+     "days": [
+      {
+       "date": "2026-10-12",
+       "email": 10,
+       "shop": 114
+      },
+      {
+       "date": "2026-10-13",
+       "email": 10,
+       "shop": 44
+      },
+      {
+       "date": "2026-10-14",
+       "email": 9,
+       "shop": 49
+      },
+      {
+       "date": "2026-10-15",
+       "email": 6,
+       "shop": 55
+      },
+      {
+       "date": "2026-10-16",
+       "email": 7,
+       "shop": 35
+      }
+     ],
+     "email": 42,
+     "shop": 297,
+     "blank": 0
+    }
    }
   },
   {
@@ -19097,6 +19229,50 @@ window.WEEKLY = {
      "low_csat_n": 0,
      "low_csat_untagged": 0,
      "low_csat_tags": {}
+    }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": null,
+     "ib": 0,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {},
+     "tag_base": 0,
+     "days": [
+      {
+       "date": "2026-10-19",
+       "email": 7,
+       "shop": 47
+      },
+      {
+       "date": "2026-10-20",
+       "email": 2,
+       "shop": 19
+      },
+      {
+       "date": "2026-10-21",
+       "email": 3,
+       "shop": 11
+      },
+      {
+       "date": "2026-10-22",
+       "email": 2,
+       "shop": 21
+      },
+      {
+       "date": "2026-10-23",
+       "email": 1,
+       "shop": 18
+      }
+     ],
+     "email": 15,
+     "shop": 116,
+     "blank": 0
     }
    }
   },
@@ -23866,6 +24042,50 @@ window.WEEKLY = {
      "low_csat_n": 0,
      "low_csat_untagged": 0,
      "low_csat_tags": {}
+    }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": null,
+     "ib": 0,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {},
+     "tag_base": 0,
+     "days": [
+      {
+       "date": "2026-10-26",
+       "email": 3,
+       "shop": 37
+      },
+      {
+       "date": "2026-10-27",
+       "email": 2,
+       "shop": 19
+      },
+      {
+       "date": "2026-10-28",
+       "email": 1,
+       "shop": 27
+      },
+      {
+       "date": "2026-10-29",
+       "email": 1,
+       "shop": 15
+      },
+      {
+       "date": "2026-10-30",
+       "email": 0,
+       "shop": 0
+      }
+     ],
+     "email": 7,
+     "shop": 98,
+     "blank": 0
     }
    }
   },
@@ -28641,6 +28861,50 @@ window.WEEKLY = {
      "low_csat_untagged": 0,
      "low_csat_tags": {}
     }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": null,
+     "ib": 0,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {},
+     "tag_base": 0,
+     "days": [
+      {
+       "date": "2026-11-02",
+       "email": 3,
+       "shop": 51
+      },
+      {
+       "date": "2026-11-03",
+       "email": 2,
+       "shop": 21
+      },
+      {
+       "date": "2026-11-04",
+       "email": 2,
+       "shop": 30
+      },
+      {
+       "date": "2026-11-05",
+       "email": 2,
+       "shop": 27
+      },
+      {
+       "date": "2026-11-06",
+       "email": 2,
+       "shop": 31
+      }
+     ],
+     "email": 11,
+     "shop": 160,
+     "blank": 0
+    }
    }
   },
   {
@@ -33391,6 +33655,50 @@ window.WEEKLY = {
      "low_csat_n": 0,
      "low_csat_untagged": 0,
      "low_csat_tags": {}
+    }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": null,
+     "ib": 0,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {},
+     "tag_base": 0,
+     "days": [
+      {
+       "date": "2026-11-09",
+       "email": 7,
+       "shop": 42
+      },
+      {
+       "date": "2026-11-10",
+       "email": 7,
+       "shop": 49
+      },
+      {
+       "date": "2026-11-11",
+       "email": 2,
+       "shop": 32
+      },
+      {
+       "date": "2026-11-12",
+       "email": 4,
+       "shop": 52
+      },
+      {
+       "date": "2026-11-13",
+       "email": 11,
+       "shop": 58
+      }
+     ],
+     "email": 31,
+     "shop": 233,
+     "blank": 0
     }
    }
   },
@@ -38165,6 +38473,62 @@ window.WEEKLY = {
      "low_csat_n": 0,
      "low_csat_untagged": 0,
      "low_csat_tags": {}
+    }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": 0.0,
+     "ib": 26,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {
+      "배송/구성품누락": 3,
+      "기타/회신불필요": 3,
+      "제품/기타문의": 3,
+      "주문/주문내역확인": 2,
+      "반품/반품신청방법": 2,
+      "배송/배송일정": 2,
+      "불량/불량확정": 2,
+      "반송/재발송요청": 1,
+      "배송/오배송": 1,
+      "기타/기타": 1,
+      "제품/가격,주문방법": 1
+     },
+     "tag_base": 21,
+     "days": [
+      {
+       "date": "2026-11-16",
+       "email": 23,
+       "shop": 78
+      },
+      {
+       "date": "2026-11-17",
+       "email": 11,
+       "shop": 23
+      },
+      {
+       "date": "2026-11-18",
+       "email": 5,
+       "shop": 47
+      },
+      {
+       "date": "2026-11-19",
+       "email": 3,
+       "shop": 26
+      },
+      {
+       "date": "2026-11-20",
+       "email": 4,
+       "shop": 33
+      }
+     ],
+     "email": 46,
+     "shop": 207,
+     "blank": 0
     }
    }
   }
@@ -45146,6 +45510,135 @@ window.WEEKLY = {
      "low_csat_n": 0,
      "low_csat_untagged": 0,
      "low_csat_tags": {}
+    }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": null,
+     "ib": 0,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {},
+     "tag_base": 0,
+     "days": [
+      {
+       "date": "2026-09-01",
+       "email": 3,
+       "shop": null
+      },
+      {
+       "date": "2026-09-02",
+       "email": 9,
+       "shop": null
+      },
+      {
+       "date": "2026-09-03",
+       "email": 0,
+       "shop": null
+      },
+      {
+       "date": "2026-09-04",
+       "email": 10,
+       "shop": null
+      },
+      {
+       "date": "2026-09-07",
+       "email": 10,
+       "shop": null
+      },
+      {
+       "date": "2026-09-08",
+       "email": 9,
+       "shop": 22
+      },
+      {
+       "date": "2026-09-09",
+       "email": 10,
+       "shop": 44
+      },
+      {
+       "date": "2026-09-10",
+       "email": 23,
+       "shop": 57
+      },
+      {
+       "date": "2026-09-11",
+       "email": 17,
+       "shop": 108
+      },
+      {
+       "date": "2026-09-14",
+       "email": 51,
+       "shop": 379
+      },
+      {
+       "date": "2026-09-15",
+       "email": 25,
+       "shop": 207
+      },
+      {
+       "date": "2026-09-16",
+       "email": 23,
+       "shop": 143
+      },
+      {
+       "date": "2026-09-17",
+       "email": 16,
+       "shop": 107
+      },
+      {
+       "date": "2026-09-18",
+       "email": 13,
+       "shop": 76
+      },
+      {
+       "date": "2026-09-21",
+       "email": 12,
+       "shop": 109
+      },
+      {
+       "date": "2026-09-22",
+       "email": 5,
+       "shop": 68
+      },
+      {
+       "date": "2026-09-23",
+       "email": 0,
+       "shop": 29
+      },
+      {
+       "date": "2026-09-24",
+       "email": null,
+       "shop": null
+      },
+      {
+       "date": "2026-09-25",
+       "email": null,
+       "shop": null
+      },
+      {
+       "date": "2026-09-28",
+       "email": 9,
+       "shop": 45
+      },
+      {
+       "date": "2026-09-29",
+       "email": 5,
+       "shop": 31
+      },
+      {
+       "date": "2026-09-30",
+       "email": 1,
+       "shop": 32
+      }
+     ],
+     "email": 251,
+     "shop": 1457,
+     "blank": 2
     }
    }
   },
@@ -52241,6 +52734,148 @@ window.WEEKLY = {
      "low_csat_untagged": 0,
      "low_csat_tags": {}
     }
+   },
+   "overseas": {
+    "셀올로지 홍콩": {
+     "alf": 0,
+     "alf_solo": 0,
+     "alf_only": 0,
+     "alf_rate": null,
+     "alf_handle": null,
+     "ib": 0,
+     "csat_sum": 0,
+     "csat_n": 0,
+     "tags": {},
+     "tag_base": 0,
+     "days": [
+      {
+       "date": "2026-10-01",
+       "email": 1,
+       "shop": 31
+      },
+      {
+       "date": "2026-10-02",
+       "email": 2,
+       "shop": 30
+      },
+      {
+       "date": "2026-10-05",
+       "email": null,
+       "shop": null
+      },
+      {
+       "date": "2026-10-06",
+       "email": 10,
+       "shop": 90
+      },
+      {
+       "date": "2026-10-07",
+       "email": 7,
+       "shop": 38
+      },
+      {
+       "date": "2026-10-08",
+       "email": 4,
+       "shop": 44
+      },
+      {
+       "date": "2026-10-09",
+       "email": null,
+       "shop": null
+      },
+      {
+       "date": "2026-10-12",
+       "email": 10,
+       "shop": 114
+      },
+      {
+       "date": "2026-10-13",
+       "email": 10,
+       "shop": 44
+      },
+      {
+       "date": "2026-10-14",
+       "email": 9,
+       "shop": 49
+      },
+      {
+       "date": "2026-10-15",
+       "email": 6,
+       "shop": 55
+      },
+      {
+       "date": "2026-10-16",
+       "email": 7,
+       "shop": 35
+      },
+      {
+       "date": "2026-10-19",
+       "email": 7,
+       "shop": 47
+      },
+      {
+       "date": "2026-10-20",
+       "email": 2,
+       "shop": 19
+      },
+      {
+       "date": "2026-10-21",
+       "email": 3,
+       "shop": 11
+      },
+      {
+       "date": "2026-10-22",
+       "email": 2,
+       "shop": 21
+      },
+      {
+       "date": "2026-10-23",
+       "email": 1,
+       "shop": 18
+      },
+      {
+       "date": "2026-10-26",
+       "email": 3,
+       "shop": 37
+      },
+      {
+       "date": "2026-10-27",
+       "email": 2,
+       "shop": 19
+      },
+      {
+       "date": "2026-10-28",
+       "email": 1,
+       "shop": 27
+      },
+      {
+       "date": "2026-10-29",
+       "email": 1,
+       "shop": 15
+      },
+      {
+       "date": "2026-10-30",
+       "email": 0,
+       "shop": 0
+      }
+     ],
+     "email": 88,
+     "shop": 744,
+     "blank": 2
+    }
+   }
+  }
+ ],
+ "overseas": [
+  {
+   "name": "셀올로지 홍콩",
+   "switch": {
+    "CS메일": "2026-11-17",
+    "샵라인": "2026-11-24"
+   },
+   "keys": {
+    "CS메일": "email",
+    "샵라인": "shop"
    }
   }
  ],

@@ -372,6 +372,21 @@ h2 { font-size: 20px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* ── 2026-11-25 국외 탭 ── */
+.tab-sep { width: 1px; align-self: stretch; background: var(--axis); margin: 4px 6px; flex: none; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; align-items: center; font-size: 13.5px; color: var(--ink-3); }
+.chip { font: inherit; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-weight: 650; color: var(--ink-1); font-size: 13.5px; }
+.chip.off { color: var(--ink-3); border-style: dashed; font-weight: 500; }
+.ref-note { border: 1px solid var(--border); background: color-mix(in srgb, var(--series) 6%, var(--surface)); border-radius: var(--r-ctl); padding: 10px 14px; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
+.conv { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13.5px; color: var(--ink-2); margin: 0 0 16px; }
+.conv b { color: var(--ink-1); }
+.conv i, .legend i.ov { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.conv .muted { color: var(--ink-3); }
+.tile.na .tile-value { color: var(--ink-3); font-size: 26px; margin-top: 16px; }
+.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+#ov-table-el tbody tr { cursor: pointer; }
+#ov-table-el tbody tr.on td { background: var(--series-wash); }
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -394,10 +409,14 @@ h2 { font-size: 20px; }
 
   <div class="stick">
     <nav class="tabs" id="tabs" role="tablist" aria-label="브랜드"></nav>
-    <nav class="jump" aria-label="섹션 바로가기">
+    <nav class="jump" id="jump-dom" aria-label="섹션 바로가기">
       <a href="#sec-kpi">핵심 지표</a><a href="#sec-alf" data-alf>ALF 퍼포먼스</a><a href="#sec-agent">응대 주체</a><a href="#sec-traffic">상담 트래픽</a><a href="#sec-tasks" data-alf2>태스크 순위</a><a href="#sec-tags">상담 태그</a><a href="#sec-lowcsat">CSAT 1~3점 태그</a><a href="#sec-table" data-m="월별 표">주차별 표</a>
     </nav>
+    <nav class="jump" id="jump-ov" aria-label="국외 섹션 바로가기" hidden>
+      <a href="#ov-kpi">핵심 지표</a><a href="#ov-trend" data-m="월별 추이 · 일별 인입">주간 추이 · 일별 인입</a><a href="#ov-tags">상담 태그</a><a href="#ov-table" data-m="월별 표">주차별 표</a>
+    </nav>
   </div>
+  <div id="dom">
   <span id="sec-kpi"></span>
 
   <div class="summary" id="summary"></div>
@@ -469,6 +488,33 @@ h2 { font-size: 20px; }
   <h2 id="sec-table" data-m="월별 표">주차별 표</h2>
   <p class="sub" data-m="행을 누르면 위 카드가 그 달 기준으로 바뀝니다. 빨간 ! 표시는 목표 미달입니다.">행을 누르면 위 카드가 그 주 기준으로 바뀝니다. 빨간 ! 표시는 목표 미달입니다.</p>
   <div class="table-card"><table id="table"></table></div>
+  </div>
+
+  <div id="ov" hidden>
+    <span id="ov-kpi"></span>
+    <div class="chip-row" id="ov-chips"></div>
+    <div class="ref-note" id="ov-note"></div>
+    <div class="conv" id="ov-conv"></div>
+    <section class="tiles" id="ov-tiles" aria-label="국외 지표"></section>
+    <section id="ov-trend" class="sec">
+      <h2 data-m="월별 추이 · 일별 인입">주간 추이 · 일별 인입</h2>
+      <p class="sub">파란색 = 메일, 초록색 = 채팅. 진한 막대가 기준 기간입니다. 시트에 빈 날(휴일)은 0으로 봅니다. ▼ = 채널톡 전환일.</p>
+      <div class="two">
+        <article class="card"><div class="card-head"><span class="card-title" data-m="월별 인입 (최근 6개월)">주별 인입 (최근 8주)</span><span class="card-scope" id="ov-trend-scope"></span></div>
+          <div class="legend" id="ov-legend1"></div><div class="chart" id="ov-trend-chart"></div></article>
+        <article class="card"><div class="card-head"><span class="card-title" data-m="일별 인입 (기준 월)">일별 인입 (기준 주)</span><span class="card-scope" id="ov-day-scope"></span></div>
+          <div class="legend" id="ov-legend2"></div><div class="chart" id="ov-day-chart"></div></article>
+      </div>
+    </section>
+    <section id="ov-tags" class="sec">
+      <h2>상담 태그 TOP 10</h2>
+      <p class="sub" id="ov-tags-sub"></p>
+      <article class="card wide"><div id="ov-tags-list"></div></article>
+    </section>
+    <h2 id="ov-table" data-m="월별 표">주차별 표</h2>
+    <p class="sub" data-m="일일 시트 홍콩 블록 기준. 행을 누르면 위 카드가 그 달 기준으로 바뀝니다.">일일 시트 홍콩 블록 기준. 행을 누르면 위 카드가 그 주 기준으로 바뀝니다.</p>
+    <div class="table-card"><table id="ov-table-el"></table></div>
+  </div>
 
   <footer>
     <details class="basis">
@@ -519,7 +565,7 @@ h2 { font-size: 20px; }
 <script src="data/weekly.js"></script>
 <script>
 (() => {
-  const D = window.WEEKLY, BR = D.brands, ALL = '전체';
+  const D = window.WEEKLY, BR = D.brands, ALL = '전체', OV = '국외', OVB = (D.overseas || []);
   let mode = 'week', W = D.weeks;   // 주간 / 월간 전환 시 W 를 바꿔 끼운다
   const DAY = ['일', '월', '화', '수', '목', '금', '토'];
   const SMALL_N = 10;   // 응답 수가 이보다 적으면 판정 대신 '참고'
@@ -540,7 +586,8 @@ h2 { font-size: 20px; }
 
   const hashGet = () => Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
   const h0 = hashGet();
-  let view = [ALL, ...BR].includes(h0.brand) ? h0.brand : ALL;
+  let view = [ALL, ...BR, ...(OVB.length ? [OV] : [])].includes(h0.brand) ? h0.brand : ALL;
+  let ovSel = 0;   // 국외 탭에서 고른 브랜드
   if (h0.mode === 'month' && (D.months || []).length) { mode = 'month'; W = D.months; }
   let sel = W.findIndex(w => w.end === h0.week); if (sel < 0) sel = W.length - 1;
   const PREV = () => mode === 'month' ? '전월' : '전주';
@@ -646,7 +693,8 @@ h2 { font-size: 20px; }
     mode = b.dataset.mode; W = mode === 'month' ? D.months : D.weeks; sel = W.length - 1;
     buildOptions(); $('#week').value = sel; render();
   }));
-  $('#tabs').innerHTML = [ALL, ...BR].map(b => `<button class="tab" role="tab" data-b="${b}">${b === ALL ? '전체 통합' : b}</button>`).join('');
+  $('#tabs').innerHTML = [ALL, ...BR].map(b => `<button class="tab" role="tab" data-b="${b}">${b === ALL ? '전체 통합' : b}</button>`).join('')
+    + (OVB.length ? `<span class="tab-sep" aria-hidden="true"></span><button class="tab" role="tab" data-b="${OV}">국외</button>` : '');
   $('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) setView(t.dataset.b); });
   if (W.some(w => BR.some(b => (w.brands[b].sample || []).length))) {
     $('#notice').hidden = false;
@@ -1086,11 +1134,116 @@ h2 { font-size: 20px; }
       }).join('');
   }
 
+  // ---------- 국외 탭 (2026-11-25): 건수 = 일일 시트 4번 탭, ALF·CSAT·태그 = 채널톡. 참고용, 목표 판정 없음 ----------
+  const OVC = { email: 'var(--series)', shop: 'var(--series-3)' };
+  const ovLbl = { email: '메일', shop: '채팅' };
+  const pctTxt = (a, b) => b ? `${a >= b ? '+' : '−'}${Math.abs((a - b) / b * 100).toFixed(0)}%` : '—';
+  function renderOverseas() {
+    const on = view === OV;
+    $('#dom').hidden = on; $('#jump-dom').hidden = on; $('#ov').hidden = !on; $('#jump-ov').hidden = !on;
+    if (!on) return;
+    $('#summary').innerHTML = '';
+    const B = OVB[ovSel], name = B.name, rowName = Object.fromEntries(Object.entries(B.keys).map(([r, k]) => [k, r]));
+    const KS = Object.keys(rowName);   // ['email', 'shop']
+    const o = i => ((W[i] && W[i].overseas) || {})[name];
+    const w = o(sel), p = o(sel - 1), first = Object.values(B.switch).sort()[0];
+    const inPer = (d, x) => mode === 'month' ? d >= x.start && d < x.end : d > x.start && d <= x.end;   // 시트 하루는 17시에 끝남
+    const switched = x => x.end > first;   // 기간 끝이 첫 전환일 뒤 → 채널톡 지표가 있을 수 있음
+    $('#ov-chips').innerHTML = '브랜드 ' + OVB.map((b, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="${i === ovSel}">${b.name}</button>`).join('')
+      + '<span class="chip off">국외 브랜드가 늘면 여기에 추가</span>';
+    $('#ov-chips').onclick = e => { const c = e.target.closest('[data-i]'); if (c) { ovSel = +c.dataset.i; render(); } };
+    $('#ov-note').innerHTML = `국외 실적은 <b>참고용</b>입니다. 국내 KPI 목표 판정과 ‘전체 통합’ 합계에는 넣지 않습니다. 인입 건수는 일일 시트 <b>4️⃣ 전브랜드_게시판 처리 현황</b>의 ${name} 블록(${Object.values(rowName).map(r => `‘${r}’`).join('·')} 행)을 그대로 씁니다. ALF·CSAT·태그는 채널톡 데이터로 국내와 같은 기준(v2.3)으로 셉니다.`;
+    $('#ov-conv').innerHTML = '<b>채널톡 전환일</b>' + Object.entries(B.switch).map(([r, d]) => `<span><i style="background:${OVC[B.keys[r]]}"></i>${r} ${d}</span>`).join('')
+      + '<span class="muted">전환 전 건수는 시트에 손으로 기록한 값입니다.</span>';
+    if (!w) { $('#ov-tiles').innerHTML = '<p class="sub">이 기간 데이터가 없습니다.</p>'; return; }
+    const tot = x => KS.reduce((a, k) => a + (x[k] || 0), 0), T = tot(w), PT = p ? tot(p) : null;
+    const tile = (nm, v, n, meta) => `<article class="tile"><div class="tile-top"><span class="tile-name">${nm}</span><span class="badge ref">참고</span></div>
+      <div class="tile-value">${v}</div><div class="tile-n">${n}</div><div class="tile-meta">${meta}</div></article>`;
+    const wait = (nm, n) => `<article class="tile na"><div class="tile-top"><span class="tile-name">${nm}</span></div><div class="tile-value">집계 대기</div><div class="tile-n">${n}</div></article>`;
+    const dl = (a, b) => `<span class="delta">${b == null ? '—' : `${pctTxt(a, b)} (${PREV()} ${b.toLocaleString()})`}</span><span>목표 없음</span>`;
+    let h = tile('I/B 인입', `${T.toLocaleString()}<small>건</small>`, KS.map(k => `${rowName[k]} ${w[k].toLocaleString()}`).join(' + '), dl(T, PT));
+    KS.forEach(k => h += tile(rowName[k], `${w[k].toLocaleString()}<small>건</small>`,
+      `I/B의 ${T ? Math.round(w[k] / T * 100) : 0}% · 채널톡 전환 ${md(B.switch[rowName[k]])}`, dl(w[k], p ? p[k] : null)));
+    h += w.alf   // ALF가 한 건이라도 응대한 뒤부터 표시 (그 전엔 처리 비율이 0%로만 나와 의미 없음)
+      ? tile('ALF 해결률·처리 비율', `${w.alf_rate != null ? +w.alf_rate.toFixed(2) : '—'}<small>%</small> · ${w.alf_handle != null ? +w.alf_handle.toFixed(2) : '—'}<small>%</small>`,
+          `ALF 응대 ${w.alf}건 · 채널톡 I/B ${w.ib}건`, '<span class="delta">해결률 · 처리 비율</span><span>목표 없음</span>')
+      : wait('ALF 해결률·처리 비율', '도입 완료 · 데이터가 쌓이면 표시');
+    h += w.csat_n ? tile('CSAT', `${(w.csat_sum / w.csat_n).toFixed(2)}<small>점</small>`, `응답 ${w.csat_n}건`, '<span class="delta">만족도 평균</span><span>목표 없음</span>')
+      : wait('CSAT', '도입 완료 · 응답이 쌓이면 표시');
+    $('#ov-tiles').innerHTML = h;
+
+    // 막대 차트: 메일·채팅 쌓기. items: [{x, lab, sel, i?, empty?}]
+    const legend = KS.map(k => `<span><i style="background:${OVC[k]}"></i>${rowName[k]}</span>`).join('');
+    $('#ov-legend1').innerHTML = $('#ov-legend2').innerHTML = legend;
+    const bars = (items, Wd, lab, mark) => {
+      const H = 250, L = 40, B0 = 200, top = 22, mx = Math.max(1, ...items.map(it => tot(it.x))) * 1.12;
+      const band = (Wd - L - 8) / items.length, bw = Math.min(46, band * .62), y = v => v / mx * (B0 - top);
+      let g = `<line x1="${L}" x2="${Wd - 4}" y1="${B0}" y2="${B0}" stroke="var(--axis)"/>`;
+      const step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(st => mx / st <= 4) || 1000;
+      for (let t = step; t < mx; t += step) g += `<line x1="${L}" x2="${Wd - 4}" y1="${B0 - y(t)}" y2="${B0 - y(t)}" stroke="var(--grid)" stroke-dasharray="3 3"/><text x="${L - 8}" y="${B0 - y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${t}</text>`;
+      items.forEach((it, j) => {
+        const cx = L + band * j + band / 2; let acc = 0;
+        KS.forEach((k, n) => { const hh = y(it.x[k] || 0); if (hh > 0) g += `<rect x="${cx - bw / 2}" y="${B0 - acc - hh}" width="${bw}" height="${hh}" ${n === KS.length - 1 ? 'rx="3"' : ''} fill="${OVC[k]}" opacity="${it.sel ? 1 : .55}"/>`; acc += hh; });
+        g += `<text x="${cx}" y="${B0 - acc - 6}" text-anchor="middle" font-size="12" font-weight="${it.sel ? 700 : 500}" fill="var(--ink-${it.sel ? 1 : 2})">${it.empty ? '–' : tot(it.x).toLocaleString()}</text>`;
+        g += `<text x="${cx}" y="${B0 + 17}" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">${it.lab}</text>`;
+        const sub = mark(it); if (sub) g += `<text x="${cx}" y="${B0 + 33}" text-anchor="middle" font-size="10.5" font-weight="650" fill="${sub[1]}">${sub[0]}</text>`;
+        if (it.i != null) g += `<rect class="ov-hit" data-i="${it.i}" x="${cx - band / 2}" y="${top - 10}" width="${band}" height="${B0 - top + 30}" fill="transparent" style="cursor:pointer"/>`;
+      });
+      return `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${lab}">${g}</svg>`;
+    };
+    const swIn = x => Object.entries(B.switch).filter(([, d]) => inPer(d, x));
+    const idx = []; for (let i = Math.max(0, sel - (mode === 'month' ? 5 : 7)); i <= sel; i++) if (o(i)) idx.push(i);
+    $('#ov-trend-scope').textContent = mode === 'month' ? `${axisLbl(W[idx[0]])} ~ ${axisLbl(W[sel])}` : `${md(W[idx[0]].start)} ~ ${md(W[sel].end)}`;
+    $('#ov-trend-chart').innerHTML = bars(idx.map(i => ({ x: o(i), sel: i === sel, i,
+      lab: mode === 'month' ? axisLbl(W[i]) : `${md(W[i].start)}~${md(W[i].end)}` })), Math.max(560, idx.length * 74), '기간별 인입',
+      it => { const sw = swIn(W[it.i]); return sw.length ? [`▼ ${sw.map(([r, d]) => `${ovLbl[B.keys[r]]} ${md(d)}`).join(' · ')}`, OVC[B.keys[sw[0][0]]]]
+        : o(it.i).blank ? [`휴일 ${o(it.i).blank}일`, 'var(--ink-3)'] : null; });
+    $('#ov-trend-chart').querySelectorAll('.ov-hit').forEach(r => r.addEventListener('click', () => setSel(+r.dataset.i)));
+    const DW = ['일', '월', '화', '수', '목', '금', '토'];
+    $('#ov-day-scope').textContent = w.days.length ? `${md(w.days[0].date)} ~ ${md(w.days[w.days.length - 1].date)}` : '';
+    $('#ov-day-chart').innerHTML = w.days.length ? bars(w.days.map(d => ({ x: d, sel: true, empty: d.email == null && d.shop == null,
+      lab: mode === 'month' ? `${+d.date.slice(8)}` : `${md(d.date)} ${DW[new Date(d.date + 'T00:00:00').getDay()]}` })), Math.max(480, w.days.length * (mode === 'month' ? 30 : 96)), '일별 인입',
+      it => { const sw = Object.entries(B.switch).filter(([, d]) => d === it.x.date); return sw.length ? [`▼ ${sw.map(([r]) => ovLbl[B.keys[r]]).join('·')} 전환`, OVC[B.keys[sw[0][0]]]] : null; })
+      : '<p class="sub" style="padding:24px 0;text-align:center">시트에 이 기간 칸이 없습니다.</p>';
+
+    // 태그 (채널톡에 들어온 상담만)
+    const tg = Object.entries(w.tags || {}).slice(0, 10), mxt = Math.max(1, ...tg.map(t => t[1])), pt = p && p.tags;
+    $('#ov-tags-sub').textContent = `채널톡에 들어온 상담만 태그가 있습니다 (${Object.entries(B.switch).map(([r, d]) => `${r} ${md(d)}부터`).join(', ')}). 이 기간 태그가 달린 상담 ${w.tag_base || 0}건 기준. ‘테스트’ 태그 상담은 뺍니다.`;
+    $('#ov-tags-list').innerHTML = !tg.length ? '<p class="sub" style="padding:24px 0;text-align:center">이 기간에 태그가 달린 채널톡 상담이 없습니다.</p>'
+      : `<div class="tag-row head"><span></span><span>상담 태그</span><span class="tag-track"></span><span class="tag-num">건수</span><span class="tag-share">비중</span><span class="tag-d">${PREV()} 대비</span></div>`
+      + tg.map(([t, v], i) => { const pv = pt ? pt[t] : undefined, d = pv == null ? null : v - pv, hasP = pt && Object.keys(pt).length;
+        return `<div class="tag-row"><span class="tag-rank">${i + 1}</span><span class="tag-name" title="${t}">${t}</span>
+          <span class="tag-track"><div class="tag-bar" style="width:${(v / mxt * 100).toFixed(1)}%"></div></span>
+          <span class="tag-num">${v}</span><span class="tag-share">${w.tag_base ? (v / w.tag_base * 100).toFixed(1) + '%' : '—'}</span>
+          <span class="tag-d ${d == null ? 'flat' : d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${!hasP ? '—' : d == null ? '<span class="tag-new">신규</span>' : (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d)}</span></div>`; }).join('');
+
+    // 표
+    const cellV = (x, v) => !switched(x) ? '<td class="ex">—</td>' : v == null ? '<td class="ex">집계 대기</td>' : `<td>${v}</td>`;
+    let t = `<thead><tr><th>${mode === 'month' ? '월' : '주'}</th><th>I/B 인입</th>${KS.map(k => `<th>${rowName[k]}</th>`).join('')}<th>ALF 해결률</th><th>ALF 처리 비율</th><th>CSAT</th><th>비고</th></tr></thead><tbody>`;
+    for (let i = W.length - 1; i >= 0; i--) {
+      const x = o(i); if (!x) continue;
+      const sw = swIn(W[i]).map(([r, d]) => `${r} 채널톡 전환 (${md(d)})`);
+      if (x.blank) sw.push(`휴일 ${x.blank}일`);
+      t += `<tr data-i="${i}" class="${i === sel ? 'on' : ''}"><td>${wkLabel(W[i])}</td><td>${tot(x).toLocaleString()}</td>${KS.map(k => `<td>${x[k].toLocaleString()}</td>`).join('')}`
+        + cellV(W[i], x.alf ? `${+x.alf_rate.toFixed(2)}%` : null) + cellV(W[i], x.alf ? `${+x.alf_handle.toFixed(2)}%` : null)
+        + cellV(W[i], x.csat_n ? `${(x.csat_sum / x.csat_n).toFixed(2)} (${x.csat_n})` : null) + `<td class="ex">${sw.join(' · ')}</td></tr>`;
+    }
+    $('#ov-table-el').innerHTML = t + '</tbody>';
+    $('#ov-table-el').onclick = e => { const r = e.target.closest('tr[data-i]'); if (r) setSel(+r.dataset.i); };
+  }
   function syncHash() { history.replaceState(null, '', `#brand=${encodeURIComponent(view)}&week=${W[sel].end}${mode === 'month' ? '&mode=month' : ''}`); }
   function setSel(i) { sel = i; $('#week').value = i; render(); }
   function setView(b) { view = b; render(); }
   const renderVisuals = () => { renderCharts(); renderAlf(); renderAgent(); renderTraffic(); };
-  function render() { applyModeTexts(); renderHead(); renderTiles(); renderCompare(); renderVisuals(); renderTasks(); renderTags(); renderLowCsat(); renderTable(); syncHash(); }
+  function render() {
+    applyModeTexts();
+    if (view === OV) {   // 국외 탭: 국내 렌더는 브랜드 데이터를 찾으므로 건너뛴다
+      const w = W[sel], p = W[sel - 1];
+      $('#period').innerHTML = `<b>${wkLong(w)}</b>${p ? ` · ${PREV()} ${wkLabel(p)} 대비` : ''}`;
+      document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.b === view));
+    } else { renderHead(); renderTiles(); renderCompare(); renderVisuals(); renderTasks(); renderTags(); renderLowCsat(); renderTable(); }
+    renderOverseas(); syncHash();
+  }
 
   $('#week').value = sel;
   $('#week').addEventListener('change', e => setSel(+e.target.value));
@@ -1101,13 +1254,13 @@ h2 { font-size: 20px; }
   try { const t = localStorage.getItem('cx-theme'); if (t) root.dataset.theme = t; } catch (e) {}
   $('#theme').addEventListener('click', () => {
     root.dataset.theme = isDark() ? 'light' : 'dark';
-    renderTraffic();
+    if (view !== OV) renderTraffic();
     try { localStorage.setItem('cx-theme', root.dataset.theme); } catch (e) {}
     syncBtn();
   });
   syncBtn();
 
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderVisuals, 120); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => view !== OV && renderVisuals(), 120); });
   render();
 })();
 </script>
