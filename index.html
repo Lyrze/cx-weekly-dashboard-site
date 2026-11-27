@@ -498,7 +498,7 @@ h2 { font-size: 20px; }
     <section class="tiles" id="ov-tiles" aria-label="국외 지표"></section>
     <section id="ov-trend" class="sec">
       <h2 data-m="월별 추이 · 일별 인입">주간 추이 · 일별 인입</h2>
-      <p class="sub">파란색 = 메일, 초록색 = 채팅. 진한 막대가 기준 기간입니다. 시트에 빈 날(휴일)은 0으로 봅니다. ▼ = 채널톡 전환일.</p>
+      <p class="sub">파란색 = CS메일, 주황색 = 채널톡, 초록색 = 샵라인. 진한 막대가 기준 기간입니다. 시트에 빈 날(휴일)은 0으로 봅니다. ▼ = 채널톡 전환일.</p>
       <div class="two">
         <article class="card"><div class="card-head"><span class="card-title" data-m="월별 인입 (최근 6개월)">주별 인입 (최근 8주)</span><span class="card-scope" id="ov-trend-scope"></span></div>
           <div class="legend" id="ov-legend1"></div><div class="chart" id="ov-trend-chart"></div></article>
@@ -1135,8 +1135,8 @@ h2 { font-size: 20px; }
   }
 
   // ---------- 국외 탭 (2026-11-25): 건수 = 일일 시트 4번 탭, ALF·CSAT·태그 = 채널톡. 참고용, 목표 판정 없음 ----------
-  const OVC = { email: 'var(--series)', shop: 'var(--series-3)' };
-  const ovLbl = { email: '메일', shop: '채팅' };
+  const OVC = { email: 'var(--series)', chat: 'var(--series-2)', shop: 'var(--series-3)' };
+  const ovLbl = { email: '메일', chat: '채널톡', shop: '샵라인' };
   const pctTxt = (a, b) => b ? `${a >= b ? '+' : '−'}${Math.abs((a - b) / b * 100).toFixed(0)}%` : '—';
   function renderOverseas() {
     const on = view === OV;
@@ -1146,15 +1146,15 @@ h2 { font-size: 20px; }
     const B = OVB[ovSel], name = B.name, rowName = Object.fromEntries(Object.entries(B.keys).map(([r, k]) => [k, r]));
     const KS = Object.keys(rowName);   // ['email', 'shop']
     const o = i => ((W[i] && W[i].overseas) || {})[name];
-    const w = o(sel), p = o(sel - 1), first = Object.values(B.switch).sort()[0];
+    const w = o(sel), p = o(sel - 1), SW = Object.entries(B.switch).filter(([, d]) => d), first = SW.map(([, d]) => d).sort()[0];   // 샵라인 행은 수기라 전환일 없음
     const inPer = (d, x) => mode === 'month' ? d >= x.start && d < x.end : d > x.start && d <= x.end;   // 시트 하루는 17시에 끝남
     const switched = x => x.end > first;   // 기간 끝이 첫 전환일 뒤 → 채널톡 지표가 있을 수 있음
     $('#ov-chips').innerHTML = '브랜드 ' + OVB.map((b, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="${i === ovSel}">${b.name}</button>`).join('')
       + '<span class="chip off">국외 브랜드가 늘면 여기에 추가</span>';
     $('#ov-chips').onclick = e => { const c = e.target.closest('[data-i]'); if (c) { ovSel = +c.dataset.i; render(); } };
     $('#ov-note').innerHTML = `국외 실적은 <b>참고용</b>입니다. 국내 KPI 목표 판정과 ‘전체 통합’ 합계에는 넣지 않습니다. 인입 건수는 일일 시트 <b>4️⃣ 전브랜드_게시판 처리 현황</b>의 ${name} 블록(${Object.values(rowName).map(r => `‘${r}’`).join('·')} 행)을 그대로 씁니다. ALF·CSAT·태그는 채널톡 데이터로 국내와 같은 기준(v2.3)으로 셉니다.`;
-    $('#ov-conv').innerHTML = '<b>채널톡 전환일</b>' + Object.entries(B.switch).map(([r, d]) => `<span><i style="background:${OVC[B.keys[r]]}"></i>${r} ${d}</span>`).join('')
-      + '<span class="muted">전환 전 건수는 시트에 손으로 기록한 값입니다.</span>';
+    $('#ov-conv').innerHTML = '<b>채널톡 전환·개시일</b>' + SW.map(([r, d]) => `<span><i style="background:${OVC[B.keys[r]]}"></i>${r} ${d}</span>`).join('')
+      + '<span class="muted">전환 전 건수와 샵라인(샵라인 사이트 처리 건)은 시트에 손으로 기록한 값입니다.</span>';
     if (!w) { $('#ov-tiles').innerHTML = '<p class="sub">이 기간 데이터가 없습니다.</p>'; return; }
     const tot = x => KS.reduce((a, k) => a + (x[k] || 0), 0), T = tot(w), PT = p ? tot(p) : null;
     const tile = (nm, v, n, meta) => `<article class="tile"><div class="tile-top"><span class="tile-name">${nm}</span><span class="badge ref">참고</span></div>
@@ -1163,7 +1163,7 @@ h2 { font-size: 20px; }
     const dl = (a, b) => `<span class="delta">${b == null ? '—' : `${pctTxt(a, b)} (${PREV()} ${b.toLocaleString()})`}</span><span>목표 없음</span>`;
     let h = tile('I/B 인입', `${T.toLocaleString()}<small>건</small>`, KS.map(k => `${rowName[k]} ${w[k].toLocaleString()}`).join(' + '), dl(T, PT));
     KS.forEach(k => h += tile(rowName[k], `${w[k].toLocaleString()}<small>건</small>`,
-      `I/B의 ${T ? Math.round(w[k] / T * 100) : 0}% · 채널톡 전환 ${md(B.switch[rowName[k]])}`, dl(w[k], p ? p[k] : null)));
+      `I/B의 ${T ? Math.round(w[k] / T * 100) : 0}% · ${!B.switch[rowName[k]] ? '수기 입력' : k === 'chat' ? `${md(B.switch[rowName[k]])} 개시` : `채널톡 전환 ${md(B.switch[rowName[k]])}`}`, dl(w[k], p ? p[k] : null)));
     h += w.alf   // ALF가 한 건이라도 응대한 뒤부터 표시 (그 전엔 처리 비율이 0%로만 나와 의미 없음)
       ? tile('ALF 해결률·처리 비율', `${w.alf_rate != null ? +w.alf_rate.toFixed(2) : '—'}<small>%</small> · ${w.alf_handle != null ? +w.alf_handle.toFixed(2) : '—'}<small>%</small>`,
           `ALF 응대 ${w.alf}건 · 채널톡 I/B ${w.ib}건`, '<span class="delta">해결률 · 처리 비율</span><span>목표 없음</span>')
@@ -1191,7 +1191,7 @@ h2 { font-size: 20px; }
       });
       return `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${lab}">${g}</svg>`;
     };
-    const swIn = x => Object.entries(B.switch).filter(([, d]) => inPer(d, x));
+    const swIn = x => SW.filter(([, d]) => inPer(d, x));
     const idx = []; for (let i = Math.max(0, sel - (mode === 'month' ? 5 : 7)); i <= sel; i++) if (o(i)) idx.push(i);
     $('#ov-trend-scope').textContent = mode === 'month' ? `${axisLbl(W[idx[0]])} ~ ${axisLbl(W[sel])}` : `${md(W[idx[0]].start)} ~ ${md(W[sel].end)}`;
     $('#ov-trend-chart').innerHTML = bars(idx.map(i => ({ x: o(i), sel: i === sel, i,
@@ -1201,14 +1201,14 @@ h2 { font-size: 20px; }
     $('#ov-trend-chart').querySelectorAll('.ov-hit').forEach(r => r.addEventListener('click', () => setSel(+r.dataset.i)));
     const DW = ['일', '월', '화', '수', '목', '금', '토'];
     $('#ov-day-scope').textContent = w.days.length ? `${md(w.days[0].date)} ~ ${md(w.days[w.days.length - 1].date)}` : '';
-    $('#ov-day-chart').innerHTML = w.days.length ? bars(w.days.map(d => ({ x: d, sel: true, empty: d.email == null && d.shop == null,
+    $('#ov-day-chart').innerHTML = w.days.length ? bars(w.days.map(d => ({ x: d, sel: true, empty: KS.every(k => d[k] == null),
       lab: mode === 'month' ? `${+d.date.slice(8)}` : `${md(d.date)} ${DW[new Date(d.date + 'T00:00:00').getDay()]}` })), Math.max(480, w.days.length * (mode === 'month' ? 30 : 96)), '일별 인입',
-      it => { const sw = Object.entries(B.switch).filter(([, d]) => d === it.x.date); return sw.length ? [`▼ ${sw.map(([r]) => ovLbl[B.keys[r]]).join('·')} 전환`, OVC[B.keys[sw[0][0]]]] : null; })
+      it => { const sw = SW.filter(([, d]) => d === it.x.date); return sw.length ? [`▼ ${sw.map(([r]) => ovLbl[B.keys[r]]).join('·')} 전환`, OVC[B.keys[sw[0][0]]]] : null; })
       : '<p class="sub" style="padding:24px 0;text-align:center">시트에 이 기간 칸이 없습니다.</p>';
 
     // 태그 (채널톡에 들어온 상담만)
     const tg = Object.entries(w.tags || {}).slice(0, 10), mxt = Math.max(1, ...tg.map(t => t[1])), pt = p && p.tags;
-    $('#ov-tags-sub').textContent = `채널톡에 들어온 상담만 태그가 있습니다 (${Object.entries(B.switch).map(([r, d]) => `${r} ${md(d)}부터`).join(', ')}). 이 기간 태그가 달린 상담 ${w.tag_base || 0}건 기준. ‘테스트’ 태그 상담은 뺍니다.`;
+    $('#ov-tags-sub').textContent = `채널톡에 들어온 상담만 태그가 있습니다 (${SW.map(([r, d]) => `${r} ${md(d)}부터`).join(', ')}). 이 기간 태그가 달린 상담 ${w.tag_base || 0}건 기준. ‘테스트’ 태그 상담은 뺍니다.`;
     $('#ov-tags-list').innerHTML = !tg.length ? '<p class="sub" style="padding:24px 0;text-align:center">이 기간에 태그가 달린 채널톡 상담이 없습니다.</p>'
       : `<div class="tag-row head"><span></span><span>상담 태그</span><span class="tag-track"></span><span class="tag-num">건수</span><span class="tag-share">비중</span><span class="tag-d">${PREV()} 대비</span></div>`
       + tg.map(([t, v], i) => { const pv = pt ? pt[t] : undefined, d = pv == null ? null : v - pv, hasP = pt && Object.keys(pt).length;
@@ -1222,7 +1222,7 @@ h2 { font-size: 20px; }
     let t = `<thead><tr><th>${mode === 'month' ? '월' : '주'}</th><th>I/B 인입</th>${KS.map(k => `<th>${rowName[k]}</th>`).join('')}<th>ALF 해결률</th><th>ALF 처리 비율</th><th>CSAT</th><th>비고</th></tr></thead><tbody>`;
     for (let i = W.length - 1; i >= 0; i--) {
       const x = o(i); if (!x) continue;
-      const sw = swIn(W[i]).map(([r, d]) => `${r} 채널톡 전환 (${md(d)})`);
+      const sw = swIn(W[i]).map(([r, d]) => B.keys[r] === 'chat' ? `채널톡 개시 (${md(d)})` : `${r} 채널톡 전환 (${md(d)})`);
       if (x.blank) sw.push(`휴일 ${x.blank}일`);
       t += `<tr data-i="${i}" class="${i === sel ? 'on' : ''}"><td>${wkLabel(W[i])}</td><td>${tot(x).toLocaleString()}</td>${KS.map(k => `<td>${x[k].toLocaleString()}</td>`).join('')}`
         + cellV(W[i], x.alf ? `${+x.alf_rate.toFixed(2)}%` : null) + cellV(W[i], x.alf ? `${+x.alf_handle.toFixed(2)}%` : null)

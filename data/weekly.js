@@ -1,6 +1,6 @@
 // 주간 실적 데이터 (금 17:00 ~ 금 17:00). scripts/collect_weekly.py 가 만든다. 직접 고치지 않는다.
 window.WEEKLY = {
- "generated_at": "2026-11-26T17:58:52+09:00",
+ "generated_at": "2026-11-27T10:12:23+09:00",
  "basis": "CX_주간실적_집계기준.md v2.3",
  "main_brand": "슬룸",
  "brands": [
@@ -4815,30 +4815,36 @@ window.WEEKLY = {
       {
        "date": "2026-09-28",
        "email": 9,
+       "chat": null,
        "shop": 45
       },
       {
        "date": "2026-09-29",
        "email": 5,
+       "chat": null,
        "shop": 31
       },
       {
        "date": "2026-09-30",
        "email": 1,
+       "chat": null,
        "shop": 32
       },
       {
        "date": "2026-10-01",
        "email": 1,
+       "chat": null,
        "shop": 31
       },
       {
        "date": "2026-10-02",
        "email": 2,
+       "chat": null,
        "shop": 30
       }
      ],
      "email": 18,
+     "chat": 0,
      "shop": 169,
      "blank": 0
     }
@@ -9618,30 +9624,36 @@ window.WEEKLY = {
       {
        "date": "2026-10-05",
        "email": null,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-10-06",
        "email": 10,
+       "chat": null,
        "shop": 90
       },
       {
        "date": "2026-10-07",
        "email": 7,
+       "chat": null,
        "shop": 38
       },
       {
        "date": "2026-10-08",
        "email": 4,
+       "chat": null,
        "shop": 44
       },
       {
        "date": "2026-10-09",
        "email": null,
+       "chat": null,
        "shop": null
       }
      ],
      "email": 21,
+     "chat": 0,
      "shop": 172,
      "blank": 2
     }
@@ -14437,30 +14449,36 @@ window.WEEKLY = {
       {
        "date": "2026-10-12",
        "email": 10,
+       "chat": null,
        "shop": 114
       },
       {
        "date": "2026-10-13",
        "email": 10,
+       "chat": null,
        "shop": 44
       },
       {
        "date": "2026-10-14",
        "email": 9,
+       "chat": null,
        "shop": 49
       },
       {
        "date": "2026-10-15",
        "email": 6,
+       "chat": null,
        "shop": 55
       },
       {
        "date": "2026-10-16",
        "email": 7,
+       "chat": null,
        "shop": 35
       }
      ],
      "email": 42,
+     "chat": 0,
      "shop": 297,
      "blank": 0
     }
@@ -19247,30 +19265,36 @@ window.WEEKLY = {
       {
        "date": "2026-10-19",
        "email": 7,
+       "chat": null,
        "shop": 47
       },
       {
        "date": "2026-10-20",
        "email": 2,
+       "chat": null,
        "shop": 19
       },
       {
        "date": "2026-10-21",
        "email": 3,
+       "chat": null,
        "shop": 11
       },
       {
        "date": "2026-10-22",
        "email": 2,
+       "chat": null,
        "shop": 21
       },
       {
        "date": "2026-10-23",
        "email": 1,
+       "chat": null,
        "shop": 18
       }
      ],
      "email": 15,
+     "chat": 0,
      "shop": 116,
      "blank": 0
     }
@@ -24060,30 +24084,36 @@ window.WEEKLY = {
       {
        "date": "2026-10-26",
        "email": 3,
+       "chat": null,
        "shop": 37
       },
       {
        "date": "2026-10-27",
        "email": 2,
+       "chat": null,
        "shop": 19
       },
       {
        "date": "2026-10-28",
        "email": 1,
+       "chat": null,
        "shop": 27
       },
       {
        "date": "2026-10-29",
        "email": 1,
+       "chat": null,
        "shop": 15
       },
       {
        "date": "2026-10-30",
        "email": 0,
+       "chat": null,
        "shop": 0
       }
      ],
      "email": 7,
+     "chat": 0,
      "shop": 98,
      "blank": 0
     }
@@ -28878,30 +28908,36 @@ window.WEEKLY = {
       {
        "date": "2026-11-02",
        "email": 3,
+       "chat": null,
        "shop": 51
       },
       {
        "date": "2026-11-03",
        "email": 2,
+       "chat": null,
        "shop": 21
       },
       {
        "date": "2026-11-04",
        "email": 2,
+       "chat": null,
        "shop": 30
       },
       {
        "date": "2026-11-05",
        "email": 2,
+       "chat": null,
        "shop": 27
       },
       {
        "date": "2026-11-06",
        "email": 2,
+       "chat": null,
        "shop": 31
       }
      ],
      "email": 11,
+     "chat": 0,
      "shop": 160,
      "blank": 0
     }
@@ -33673,30 +33709,36 @@ window.WEEKLY = {
       {
        "date": "2026-11-09",
        "email": 7,
+       "chat": null,
        "shop": 42
       },
       {
        "date": "2026-11-10",
        "email": 7,
+       "chat": null,
        "shop": 49
       },
       {
        "date": "2026-11-11",
        "email": 2,
+       "chat": null,
        "shop": 32
       },
       {
        "date": "2026-11-12",
        "email": 4,
+       "chat": null,
        "shop": 52
       },
       {
        "date": "2026-11-13",
        "email": 11,
+       "chat": null,
        "shop": 58
       }
      ],
      "email": 31,
+     "chat": 0,
      "shop": 233,
      "blank": 0
     }
@@ -38503,30 +38545,36 @@ window.WEEKLY = {
       {
        "date": "2026-11-16",
        "email": 23,
+       "chat": null,
        "shop": 78
       },
       {
        "date": "2026-11-17",
        "email": 11,
+       "chat": null,
        "shop": 23
       },
       {
        "date": "2026-11-18",
        "email": 5,
+       "chat": null,
        "shop": 47
       },
       {
        "date": "2026-11-19",
        "email": 3,
+       "chat": null,
        "shop": 26
       },
       {
        "date": "2026-11-20",
        "email": 4,
+       "chat": null,
        "shop": 33
       }
      ],
      "email": 46,
+     "chat": 0,
      "shop": 207,
      "blank": 0
     }
@@ -45528,115 +45576,138 @@ window.WEEKLY = {
       {
        "date": "2026-09-01",
        "email": 3,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-09-02",
        "email": 9,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-09-03",
        "email": 0,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-09-04",
        "email": 10,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-09-07",
        "email": 10,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-09-08",
        "email": 9,
+       "chat": null,
        "shop": 22
       },
       {
        "date": "2026-09-09",
        "email": 10,
+       "chat": null,
        "shop": 44
       },
       {
        "date": "2026-09-10",
        "email": 23,
+       "chat": null,
        "shop": 57
       },
       {
        "date": "2026-09-11",
        "email": 17,
+       "chat": null,
        "shop": 108
       },
       {
        "date": "2026-09-14",
        "email": 51,
+       "chat": null,
        "shop": 379
       },
       {
        "date": "2026-09-15",
        "email": 25,
+       "chat": null,
        "shop": 207
       },
       {
        "date": "2026-09-16",
        "email": 23,
+       "chat": null,
        "shop": 143
       },
       {
        "date": "2026-09-17",
        "email": 16,
+       "chat": null,
        "shop": 107
       },
       {
        "date": "2026-09-18",
        "email": 13,
+       "chat": null,
        "shop": 76
       },
       {
        "date": "2026-09-21",
        "email": 12,
+       "chat": null,
        "shop": 109
       },
       {
        "date": "2026-09-22",
        "email": 5,
+       "chat": null,
        "shop": 68
       },
       {
        "date": "2026-09-23",
        "email": 0,
+       "chat": null,
        "shop": 29
       },
       {
        "date": "2026-09-24",
        "email": null,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-09-25",
        "email": null,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-09-28",
        "email": 9,
+       "chat": null,
        "shop": 45
       },
       {
        "date": "2026-09-29",
        "email": 5,
+       "chat": null,
        "shop": 31
       },
       {
        "date": "2026-09-30",
        "email": 1,
+       "chat": null,
        "shop": 32
       }
      ],
      "email": 251,
+     "chat": 0,
      "shop": 1457,
      "blank": 2
     }
@@ -52751,115 +52822,138 @@ window.WEEKLY = {
       {
        "date": "2026-10-01",
        "email": 1,
+       "chat": null,
        "shop": 31
       },
       {
        "date": "2026-10-02",
        "email": 2,
+       "chat": null,
        "shop": 30
       },
       {
        "date": "2026-10-05",
        "email": null,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-10-06",
        "email": 10,
+       "chat": null,
        "shop": 90
       },
       {
        "date": "2026-10-07",
        "email": 7,
+       "chat": null,
        "shop": 38
       },
       {
        "date": "2026-10-08",
        "email": 4,
+       "chat": null,
        "shop": 44
       },
       {
        "date": "2026-10-09",
        "email": null,
+       "chat": null,
        "shop": null
       },
       {
        "date": "2026-10-12",
        "email": 10,
+       "chat": null,
        "shop": 114
       },
       {
        "date": "2026-10-13",
        "email": 10,
+       "chat": null,
        "shop": 44
       },
       {
        "date": "2026-10-14",
        "email": 9,
+       "chat": null,
        "shop": 49
       },
       {
        "date": "2026-10-15",
        "email": 6,
+       "chat": null,
        "shop": 55
       },
       {
        "date": "2026-10-16",
        "email": 7,
+       "chat": null,
        "shop": 35
       },
       {
        "date": "2026-10-19",
        "email": 7,
+       "chat": null,
        "shop": 47
       },
       {
        "date": "2026-10-20",
        "email": 2,
+       "chat": null,
        "shop": 19
       },
       {
        "date": "2026-10-21",
        "email": 3,
+       "chat": null,
        "shop": 11
       },
       {
        "date": "2026-10-22",
        "email": 2,
+       "chat": null,
        "shop": 21
       },
       {
        "date": "2026-10-23",
        "email": 1,
+       "chat": null,
        "shop": 18
       },
       {
        "date": "2026-10-26",
        "email": 3,
+       "chat": null,
        "shop": 37
       },
       {
        "date": "2026-10-27",
        "email": 2,
+       "chat": null,
        "shop": 19
       },
       {
        "date": "2026-10-28",
        "email": 1,
+       "chat": null,
        "shop": 27
       },
       {
        "date": "2026-10-29",
        "email": 1,
+       "chat": null,
        "shop": 15
       },
       {
        "date": "2026-10-30",
        "email": 0,
+       "chat": null,
        "shop": 0
       }
      ],
      "email": 88,
+     "chat": 0,
      "shop": 744,
      "blank": 2
     }
@@ -52871,10 +52965,12 @@ window.WEEKLY = {
    "name": "셀올로지 홍콩",
    "switch": {
     "CS메일": "2026-11-17",
-    "샵라인": "2026-11-24"
+    "채널톡": "2026-11-24",
+    "샵라인": null
    },
    "keys": {
     "CS메일": "email",
+    "채널톡": "chat",
     "샵라인": "shop"
    }
   }
