@@ -385,6 +385,7 @@ h2 { font-size: 20px; }
 .tile.na .tile-value { color: var(--ink-3); font-size: 26px; margin-top: 16px; }
 .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
 #ov-table-el tbody tr { cursor: pointer; }
+@media (min-width: 1101px) { #ov-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }   /* 국외 타일 6개 한 줄 */
 #ov-table-el tbody tr.on td { background: var(--series-wash); }
 @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
 </style>
@@ -402,6 +403,8 @@ h2 { font-size: 20px; }
       <label for="week" data-m="기준 월">기준 주</label>
       <select id="week"></select>
       <button class="btn" id="theme" type="button" aria-label="화면 모드 바꾸기">어두운 화면</button>
+      <!-- 2026-12-02: 운영 실적(앱스 스크립트 웹앱, 회사 계정만 열림) 바로가기 -->
+      <a class="btn" href="https://script.google.com/a/macros/olit.co.kr/s/AKfycbyXIyRbJWgHfEOxNLS4vtf66pNXxfHDPYI4QjfitiHPF3DcLPq2dJFOrpBc8MKnatVn/exec" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">운영 실적 ↗</a>
     </div>
   </header>
 
@@ -1152,7 +1155,7 @@ h2 { font-size: 20px; }
     $('#ov-chips').innerHTML = '브랜드 ' + OVB.map((b, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="${i === ovSel}">${b.name}</button>`).join('')
       + '<span class="chip off">국외 브랜드가 늘면 여기에 추가</span>';
     $('#ov-chips').onclick = e => { const c = e.target.closest('[data-i]'); if (c) { ovSel = +c.dataset.i; render(); } };
-    $('#ov-note').innerHTML = `국외 실적은 <b>참고용</b>입니다. 국내 KPI 목표 판정과 ‘전체 통합’ 합계에는 넣지 않습니다. 인입 건수는 일일 시트 <b>4️⃣ 전브랜드_게시판 처리 현황</b>의 ${name} 블록(${Object.values(rowName).map(r => `‘${r}’`).join('·')} 행)을 그대로 씁니다. ALF·CSAT·태그는 채널톡 데이터로 국내와 같은 기준(v2.3)으로 셉니다.`;
+    $('#ov-note').innerHTML = `국외 실적은 <b>참고용</b>입니다. 국내 KPI 목표 판정과 ‘전체 통합’ 합계에는 넣지 않습니다. 인입 건수는 일일 시트 <b>4️⃣ 전브랜드_게시판 처리 현황</b>의 ${name} 블록(${Object.values(rowName).map(r => `‘${r}’`).join('·')} 행)을 그대로 씁니다. ALF·태그는 채널톡 데이터로 국내와 같은 기준(v2.3)으로 셉니다.`;
     $('#ov-conv').innerHTML = '<b>채널톡 전환·개시일</b>' + SW.map(([r, d]) => `<span><i style="background:${OVC[B.keys[r]]}"></i>${r} ${d}</span>`).join('')
       + '<span class="muted">전환 전 건수와 샵라인(샵라인 사이트 처리 건)은 시트에 손으로 기록한 값입니다.</span>';
     if (!w) { $('#ov-tiles').innerHTML = '<p class="sub">이 기간 데이터가 없습니다.</p>'; return; }
@@ -1164,12 +1167,12 @@ h2 { font-size: 20px; }
     let h = tile('I/B 인입', `${T.toLocaleString()}<small>건</small>`, KS.map(k => `${rowName[k]} ${w[k].toLocaleString()}`).join(' + '), dl(T, PT));
     KS.forEach(k => h += tile(rowName[k], `${w[k].toLocaleString()}<small>건</small>`,
       `I/B의 ${T ? Math.round(w[k] / T * 100) : 0}% · ${!B.switch[rowName[k]] ? '수기 입력' : k === 'chat' ? `${md(B.switch[rowName[k]])} 개시` : `채널톡 전환 ${md(B.switch[rowName[k]])}`}`, dl(w[k], p ? p[k] : null)));
-    h += w.alf   // ALF가 한 건이라도 응대한 뒤부터 표시 (그 전엔 처리 비율이 0%로만 나와 의미 없음)
-      ? tile('ALF 해결률·처리 비율', `${w.alf_rate != null ? +w.alf_rate.toFixed(2) : '—'}<small>%</small> · ${w.alf_handle != null ? +w.alf_handle.toFixed(2) : '—'}<small>%</small>`,
-          `ALF 응대 ${w.alf}건 · 채널톡 I/B ${w.ib}건`, '<span class="delta">해결률 · 처리 비율</span><span>목표 없음</span>')
-      : wait('ALF 해결률·처리 비율', '도입 완료 · 데이터가 쌓이면 표시');
-    h += w.csat_n ? tile('CSAT', `${(w.csat_sum / w.csat_n).toFixed(2)}<small>점</small>`, `응답 ${w.csat_n}건`, '<span class="delta">만족도 평균</span><span>목표 없음</span>')
-      : wait('CSAT', '도입 완료 · 응답이 쌓이면 표시');
+    // ALF가 한 건이라도 응대한 뒤부터 표시 (그 전엔 처리 비율이 0%로만 나와 의미 없음). 2026-12-02: 해결률·처리 비율 따로, CSAT 뺌
+    const pv = v => `${v != null ? +v.toFixed(2) : '—'}<small>%</small>`;
+    h += w.alf ? tile('ALF 해결률', pv(w.alf_rate), `ALF 응대 ${w.alf}건 기준`, '<span class="delta">ALF 단독 해결</span><span>목표 없음</span>')
+      : wait('ALF 해결률', '도입 완료 · 데이터가 쌓이면 표시');
+    h += w.alf ? tile('ALF 처리 비율', pv(w.alf_handle), `채널톡 I/B ${w.ib}건 기준`, '<span class="delta">I/B 중 ALF 응대</span><span>목표 없음</span>')
+      : wait('ALF 처리 비율', '도입 완료 · 데이터가 쌓이면 표시');
     $('#ov-tiles').innerHTML = h;
 
     // 막대 차트: 메일·채팅 쌓기. items: [{x, lab, sel, i?, empty?}]
@@ -1219,14 +1222,14 @@ h2 { font-size: 20px; }
 
     // 표
     const cellV = (x, v) => !switched(x) ? '<td class="ex">—</td>' : v == null ? '<td class="ex">집계 대기</td>' : `<td>${v}</td>`;
-    let t = `<thead><tr><th>${mode === 'month' ? '월' : '주'}</th><th>I/B 인입</th>${KS.map(k => `<th>${rowName[k]}</th>`).join('')}<th>ALF 해결률</th><th>ALF 처리 비율</th><th>CSAT</th><th>비고</th></tr></thead><tbody>`;
+    let t = `<thead><tr><th>${mode === 'month' ? '월' : '주'}</th><th>I/B 인입</th>${KS.map(k => `<th>${rowName[k]}</th>`).join('')}<th>ALF 해결률</th><th>ALF 처리 비율</th><th>비고</th></tr></thead><tbody>`;
     for (let i = W.length - 1; i >= 0; i--) {
       const x = o(i); if (!x) continue;
       const sw = swIn(W[i]).map(([r, d]) => B.keys[r] === 'chat' ? `채널톡 개시 (${md(d)})` : `${r} 채널톡 전환 (${md(d)})`);
       if (x.blank) sw.push(`휴일 ${x.blank}일`);
       t += `<tr data-i="${i}" class="${i === sel ? 'on' : ''}"><td>${wkLabel(W[i])}</td><td>${tot(x).toLocaleString()}</td>${KS.map(k => `<td>${x[k].toLocaleString()}</td>`).join('')}`
         + cellV(W[i], x.alf ? `${+x.alf_rate.toFixed(2)}%` : null) + cellV(W[i], x.alf ? `${+x.alf_handle.toFixed(2)}%` : null)
-        + cellV(W[i], x.csat_n ? `${(x.csat_sum / x.csat_n).toFixed(2)} (${x.csat_n})` : null) + `<td class="ex">${sw.join(' · ')}</td></tr>`;
+        + `<td class="ex">${sw.join(' · ')}</td></tr>`;
     }
     $('#ov-table-el').innerHTML = t + '</tbody>';
     $('#ov-table-el').onclick = e => { const r = e.target.closest('tr[data-i]'); if (r) setSel(+r.dataset.i); };
