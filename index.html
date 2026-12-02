@@ -496,7 +496,6 @@ h2 { font-size: 20px; }
   <div id="ov" hidden>
     <span id="ov-kpi"></span>
     <div class="chip-row" id="ov-chips"></div>
-    <div class="ref-note" id="ov-note"></div>
     <div class="conv" id="ov-conv"></div>
     <section class="tiles" id="ov-tiles" aria-label="국외 지표"></section>
     <section id="ov-trend" class="sec">
@@ -1155,7 +1154,6 @@ h2 { font-size: 20px; }
     $('#ov-chips').innerHTML = '브랜드 ' + OVB.map((b, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="${i === ovSel}">${b.name}</button>`).join('')
       + '<span class="chip off">국외 브랜드가 늘면 여기에 추가</span>';
     $('#ov-chips').onclick = e => { const c = e.target.closest('[data-i]'); if (c) { ovSel = +c.dataset.i; render(); } };
-    $('#ov-note').innerHTML = `국외 실적은 <b>참고용</b>입니다. 국내 KPI 목표 판정과 ‘전체 통합’ 합계에는 넣지 않습니다. 인입 건수는 일일 시트 <b>4️⃣ 전브랜드_게시판 처리 현황</b>의 ${name} 블록(${Object.values(rowName).map(r => `‘${r}’`).join('·')} 행)을 그대로 씁니다. ALF·태그는 채널톡 데이터로 국내와 같은 기준(v2.3)으로 셉니다.`;
     $('#ov-conv').innerHTML = '<b>채널톡 전환·개시일</b>' + SW.map(([r, d]) => `<span><i style="background:${OVC[B.keys[r]]}"></i>${r} ${d}</span>`).join('')
       + '<span class="muted">전환 전 건수와 샵라인(샵라인 사이트 처리 건)은 시트에 손으로 기록한 값입니다.</span>';
     if (!w) { $('#ov-tiles').innerHTML = '<p class="sub">이 기간 데이터가 없습니다.</p>'; return; }
