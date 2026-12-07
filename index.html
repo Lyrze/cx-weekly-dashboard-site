@@ -1158,18 +1158,18 @@ h2 { font-size: 20px; }
       + '<span class="muted">전환 전 건수와 샵라인(샵라인 사이트 처리 건)은 시트에 손으로 기록한 값입니다.</span>';
     if (!w) { $('#ov-tiles').innerHTML = '<p class="sub">이 기간 데이터가 없습니다.</p>'; return; }
     const tot = x => KS.reduce((a, k) => a + (x[k] || 0), 0), T = tot(w), PT = p ? tot(p) : null;
-    const tile = (nm, v, n, meta) => `<article class="tile"><div class="tile-top"><span class="tile-name">${nm}</span><span class="badge ref">참고</span></div>
+    const tile = (nm, v, n, meta) => `<article class="tile"><div class="tile-top"><span class="tile-name">${nm}</span></div>
       <div class="tile-value">${v}</div><div class="tile-n">${n}</div><div class="tile-meta">${meta}</div></article>`;
     const wait = (nm, n) => `<article class="tile na"><div class="tile-top"><span class="tile-name">${nm}</span></div><div class="tile-value">집계 대기</div><div class="tile-n">${n}</div></article>`;
-    const dl = (a, b) => `<span class="delta">${b == null ? '—' : `${pctTxt(a, b)} (${PREV()} ${b.toLocaleString()})`}</span><span>목표 없음</span>`;
+    const dl = (a, b) => `<span class="delta">${b == null ? '—' : `${pctTxt(a, b)} (${PREV()} ${b.toLocaleString()})`}</span>`;
     let h = tile('I/B 인입', `${T.toLocaleString()}<small>건</small>`, KS.map(k => `${rowName[k]} ${w[k].toLocaleString()}`).join(' + '), dl(T, PT));
     KS.forEach(k => h += tile(rowName[k], `${w[k].toLocaleString()}<small>건</small>`,
       `I/B의 ${T ? Math.round(w[k] / T * 100) : 0}% · ${!B.switch[rowName[k]] ? '수기 입력' : k === 'chat' ? `${md(B.switch[rowName[k]])} 개시` : `채널톡 전환 ${md(B.switch[rowName[k]])}`}`, dl(w[k], p ? p[k] : null)));
     // ALF가 한 건이라도 응대한 뒤부터 표시 (그 전엔 처리 비율이 0%로만 나와 의미 없음). 2026-12-02: 해결률·처리 비율 따로, CSAT 뺌
     const pv = v => `${v != null ? +v.toFixed(2) : '—'}<small>%</small>`;
-    h += w.alf ? tile('ALF 해결률', pv(w.alf_rate), `ALF 응대 ${w.alf}건 기준`, '<span class="delta">ALF 단독 해결</span><span>목표 없음</span>')
+    h += w.alf ? tile('ALF 해결률', pv(w.alf_rate), `ALF 응대 ${w.alf}건 기준`, '<span class="delta">ALF 단독 해결</span>')
       : wait('ALF 해결률', '도입 완료 · 데이터가 쌓이면 표시');
-    h += w.alf ? tile('ALF 처리 비율', pv(w.alf_handle), `채널톡 I/B ${w.ib}건 기준`, '<span class="delta">I/B 중 ALF 응대</span><span>목표 없음</span>')
+    h += w.alf ? tile('ALF 처리 비율', pv(w.alf_handle), `채널톡 I/B ${w.alf_ib ?? w.ib}건 기준 (메일 제외)`, '<span class="delta">I/B 중 ALF 응대</span>')
       : wait('ALF 처리 비율', '도입 완료 · 데이터가 쌓이면 표시');
     $('#ov-tiles').innerHTML = h;
 
